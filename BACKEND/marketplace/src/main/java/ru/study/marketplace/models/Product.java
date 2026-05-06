@@ -1,5 +1,6 @@
 package ru.study.marketplace.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -32,5 +33,6 @@ public class Product
 
     @ManyToOne
     @JoinColumn(name = "user_id")
+    @JsonIgnoreProperties({"products", "password"}) // Игнорируем список товаров юзера и его пароль
     private User owner;
 }

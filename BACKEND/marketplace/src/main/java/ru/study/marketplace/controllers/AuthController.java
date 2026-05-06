@@ -1,6 +1,7 @@
 package ru.study.marketplace.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.study.marketplace.models.User;
 import ru.study.marketplace.repositories.RoleRepository;
@@ -33,13 +34,17 @@ public class AuthController
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody Map<String, String> credentials) {
+    public Object login(@RequestBody Map<String, String> credentials) {
         String login = credentials.get("login");
         String password = credentials.get("password");
 
         return userRepository.findByLogin(login)
                 .filter(u -> u.getPassword().equals(password))
-                .map(u -> "Добро пожаловать, " + u.getNickname())
-                .orElse("Ошибка: Неверный логин или пароль");
+                .map(u -> Map.of(
+                        "id", u.getId(),
+                        "nickname", u.getNickname(),
+                        "email", u.getEmail()
+                ))
+                .orElse(Map.of("error", "Неверный логин или пароль"));
     }
 }

@@ -26,6 +26,7 @@ public class SecurityConfig {
                 }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll() // Разрешаем вход и регистрацию всем
+                        .requestMatchers("/api/products/**").permitAll() // Товары доступны всем (для просмотра)
                         .anyRequest().authenticated() // Остальное только для залогиненных
                 );
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-const Auth = () => {
+const Auth = ({ onLoginSuccess }) => {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     login: '',
@@ -16,9 +16,22 @@ const Auth = () => {
     
     try {
       const response = await axios.post(url, formData);
-      alert(response.data);
+      
+      // Допустим, бэкенд возвращает объект пользователя { id, nickname, email... }
+      // Вызываем функцию из App.jsx
+      if (onLoginSuccess) {
+        onLoginSuccess(response.data);
+      }
     } catch (error) {
-      alert("Ошибка соединения с сервером");
+      
+      alert(error.response?.data?.error || "Ошибка входа");
+      if (response.data.error)
+        {
+          alert(response.data.error);
+          return;
+        }
+      
+        onLoginSuccess(response.data);
     }
   };
 
