@@ -34,17 +34,22 @@ public class AuthController
     }
 
     @PostMapping("/login")
-    public Object login(@RequestBody Map<String, String> credentials) {
+    public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
         String login = credentials.get("login");
         String password = credentials.get("password");
 
         return userRepository.findByLogin(login)
                 .filter(u -> u.getPassword().equals(password))
-                .map(u -> Map.of(
-                        "id", u.getId(),
-                        "nickname", u.getNickname(),
-                        "email", u.getEmail()
+                .map(u -> ResponseEntity.ok(
+                        Map.of(
+                                "id", u.getId(),
+                                "nickname", u.getNickname(),
+                                "email", u.getEmail()
+                        )
                 ))
-                .orElse(Map.of("error", "Неверный логин или пароль"));
+                .orElse(
+                        ResponseEntity.status(401)
+                                .body(Map.of("error", "Неверный логин или пароль"))
+                );
     }
 }

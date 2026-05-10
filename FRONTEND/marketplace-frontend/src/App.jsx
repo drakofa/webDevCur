@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 
 import Home from './pages/Home';
 import AuthPage from './pages/AuthPage';
+import ProfilePage from './pages/ProfilePage';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -42,6 +43,11 @@ function App() {
               ? <Navigate to="/" /> 
               : <AuthPage onLogin={handleLogin} />
           } 
+        />
+
+        <Route 
+           path="/profile/:id" 
+           element={<ProfilePage user={user} onLogout={handleLogout} />} 
         />
       </Routes>
     </Router>
