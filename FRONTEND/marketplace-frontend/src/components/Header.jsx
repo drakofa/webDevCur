@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 function Header({ user, onLogout }) {
   return (
     <header className="flex justify-between p-4 bg-white shadow">
-      <Link to="/" className="font-bold text-xl">
+      <Link to="/" className="text-red-600 font-bold text-xl ">
         Market
       </Link>
 
@@ -13,7 +13,7 @@ function Header({ user, onLogout }) {
             {/* ССЫЛКА НА ПРОФИЛЬ */}
             <Link 
               to={`/profile/${user.id}`} 
-              className="text-blue-600 hover:underline"
+              className="text-red-600 hover:underline"
             >
               {user.nickname  || 'Профиль'}
             </Link>

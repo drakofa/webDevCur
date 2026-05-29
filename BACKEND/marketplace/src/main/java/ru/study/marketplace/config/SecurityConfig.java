@@ -22,12 +22,19 @@ public class SecurityConfig {
                     config.setAllowedOrigins(List.of("http://localhost:5173")); // Разрешаем твой React
                     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     config.setAllowedHeaders(List.of("*"));
+                    config.setAllowCredentials(true); // Разрешаем куки/сессии
                     return config;
                 }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll() // Разрешаем вход и регистрацию всем
                         .requestMatchers("/api/products/**").permitAll() // Товары доступны всем (для просмотра)
                         .requestMatchers("/api/users/**").permitAll() // разрешение на просмотр профиля пользователя
+
+                        .requestMatchers("/api/categories", "/api/categories/**").permitAll()
+                        .requestMatchers("/api/statuses", "/api/statuses/**").permitAll()
+                        .requestMatchers("/api/delivery-methods", "/api/delivery-methods/**").permitAll()
+
+                        .requestMatchers("/images/**").permitAll()
                         .anyRequest().authenticated() // Остальное только для залогиненных
                 );
 

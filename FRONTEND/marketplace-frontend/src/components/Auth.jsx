@@ -38,7 +38,7 @@ const Auth = ({ onLoginSuccess }) => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh]">
       <div className="bg-white p-8 rounded-2xl shadow-xl w-96 border border-gray-100">
-        <h2 className="text-2xl font-bold mb-6 text-center text-blue-600">
+        <h2 className="text-2xl font-bold mb-6 text-center text-red-50-600">
           {isLogin ? 'Вход' : 'Регистрация'}
         </h2>
         
@@ -46,7 +46,7 @@ const Auth = ({ onLoginSuccess }) => {
           <input
             type="text"
             placeholder="Логин"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
             onChange={(e) => setFormData({...formData, login: e.target.value})}
           />
           
@@ -55,13 +55,13 @@ const Auth = ({ onLoginSuccess }) => {
               <input
                 type="text"
                 placeholder="Никнейм"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                 onChange={(e) => setFormData({...formData, nickname: e.target.value})}
               />
               <input
                 type="email"
                 placeholder="Email"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
               />
             </>
@@ -70,20 +70,20 @@ const Auth = ({ onLoginSuccess }) => {
           <input
             type="password"
             placeholder="Пароль"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
             onChange={(e) => setFormData({...formData, password: e.target.value})}
           />
 
-          <button className="w-full bg-blue-600 text-white p-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          <button className="w-full bg-red-600 text-white p-3 rounded-lg font-semibold hover:bg-red-700 transition">
             {isLogin ? 'Войти' : 'Создать аккаунт'}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-gray-600 text-sm">
+        <p className="mt-4 text-center text-gray-50-600 text-sm">
           {isLogin ? 'Нет аккаунта?' : 'Уже есть аккаунт?'}
           <button 
             onClick={() => setIsLogin(!isLogin)}
-            className="ml-2 text-blue-600 font-bold hover:underline"
+            className="ml-2 text-red-600 font-bold hover:underline"
           >
             {isLogin ? 'Зарегистрироваться' : 'Войти'}
           </button>

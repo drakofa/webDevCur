@@ -3,6 +3,7 @@ package ru.study.marketplace.models;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
+import java.util.List; // Не забудь импорт!
 
 
 @Entity
@@ -35,4 +36,12 @@ public class Product
     @JoinColumn(name = "user_id")
     @JsonIgnoreProperties({"products", "password"}) // Игнорируем список товаров юзера и его пароль
     private User owner;
+
+    // СВЯЗЬ С ФОТОГРАФИЯМИ:
+    // mappedBy = "product" указывает на поле 'product' в классе ProductPhoto
+    // cascade = CascadeType.ALL удалит фотки из базы, если удалится товар
+    // fetch = FetchType.EAGER заставит Hibernate сразу подтягивать фотки при запросе товара
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JsonIgnoreProperties("product") // Предотвращаем бесконечную рекурсию при сериализации в JSON
+    private List<ProductPhoto> photos;
 }

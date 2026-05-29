@@ -1,10 +1,12 @@
 import React from 'react';
+import noImage from '../assets/qqqq.jpg'; // Импортируем локальную картинку-заглушку
+
 
 const ProductCard = ({ product }) => {
   // Заглушка, если фото нет (используем первое фото из списка, если бэкенд его шлет)
   const imageUrl = product.photos && product.photos.length > 0 
-    ? `http://localhost:8080/images/${product.photos[0].fileName}` 
-    : 'https://via.placeholder.com/300x200?text=Нет+фото';
+    ? `http://localhost:8080/images/${product.photos[0].fileName}` // Проверь эндпоинт раздачи картинок на бэкенде
+    : noImage;
 
   return (
     <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer flex flex-col h-full border border-gray-100">
@@ -13,6 +15,10 @@ const ProductCard = ({ product }) => {
           src={imageUrl} 
           alt={product.title} 
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          onError={(e) => { 
+            // Дополнительная страховка: если картинка не загрузилась с сервера бэкенда, покажем заглушку
+            e.target.src = noImage; 
+          }}
         />
         <div className="absolute top-2 right-2 bg-white/80 backdrop-blur-sm px-2 py-1 rounded text-xs font-semibold">
           {product.status?.name || 'Активно'}
