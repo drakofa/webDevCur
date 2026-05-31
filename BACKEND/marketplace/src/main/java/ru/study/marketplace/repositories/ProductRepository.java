@@ -6,6 +6,7 @@ import ru.study.marketplace.models.Product;
 
 public interface ProductRepository extends JpaRepository<Product, Long>
 {
+    List<Product> findByStatusId(Long statusId);
 
     List<Product> findByCategoryId(Long categoryId);
 

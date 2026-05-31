@@ -27,10 +27,16 @@ public class ProductController {
         return productService.getAllProducts();
     }
 
-    // Получить одно объявление по id
+    // Получить одно объявление по id, только id=1
     @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id) {
         return productService.getProductById(id);
+    }
+
+    // получить все товара, вне завичисо от id , работает только с модерацией
+    @GetMapping("/moderator-all")
+    public List<Product> getAllProductsForModerator() {
+        return productService.getAllProductsForModerator();
     }
 
     // Создать товар (работает в связке с формой на React)
@@ -42,5 +48,15 @@ public class ProductController {
         Product createdProduct = productService.createProduct(dto, photos);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProduct);
     }
+
+
+    ///  меняем товару значение на заблокировано
+   @PutMapping("/{id}/status")
+   public  ResponseEntity<Product> changeProductStatus(
+           @PathVariable Long id,
+           @RequestParam Long statusId) {
+       Product updatedProduct = productService.changeProductStatus(id,statusId);
+       return ResponseEntity.ok(updatedProduct);
+   }
 
 }

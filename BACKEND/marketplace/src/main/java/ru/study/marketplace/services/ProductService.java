@@ -27,9 +27,14 @@ public class ProductService {
     // Путь для сохранения картинок
     private final String UPLOAD_DIR = System.getProperty("user.dir") + "/uploads/";
 
-    // Получить все товары
+    // Получить все товары, где у товар шв = 1
     public List<Product> getAllProducts() {
-        return productRepository.findAll();
+        return productRepository.findByStatusId(1L);
+    }
+
+    // метод для того, чтобы дать модератору возможность видить все
+    public List<Product> getAllProductsForModerator() {
+        return productRepository.findAll(); // Модератор видит ВСЁ
     }
 
     // Получить один товар
@@ -99,5 +104,22 @@ public class ProductService {
                 productPhotoRepository.save(productPhoto);
             }
         }
+    }
+    /// Изменить статус товара блок и тд
+    @Transactional
+    public Product changeProductStatus(Long productId, Long statusId) {
+        // 1. Ищем товар по ID
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Товар не найден с id: " + productId));
+
+        // 2. Ищем статус в БД (чтобы убедиться, что такой статус 5 или 6 существует)
+        ProductStatus newStatus = productStatusRepository.findById(statusId)
+                .orElseThrow(() -> new RuntimeException("Статус не найден с id: " + statusId));
+
+        // 3. Устанавливаем новый статус товара
+        product.setStatus(newStatus);
+
+        // 4. Сохраняем обновленный товар обратно в базу данных
+        return productRepository.save(product);
     }
 }

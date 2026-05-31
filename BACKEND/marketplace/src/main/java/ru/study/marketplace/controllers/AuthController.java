@@ -40,13 +40,19 @@ public class AuthController
 
         return userRepository.findByLogin(login)
                 .filter(u -> u.getPassword().equals(password))
-                .map(u -> ResponseEntity.ok(
-                        Map.of(
-                                "id", u.getId(),
-                                "nickname", u.getNickname(),
-                                "email", u.getEmail()
-                        )
-                ))
+                .map(u -> {
+                    // Безопасно получаем ID роли, если она назначена пользователю
+                    Long roleId = (u.getRole() != null) ? u.getRole().getId() : 1L;
+
+                    return ResponseEntity.ok(
+                            Map.of(
+                                    "id", u.getId(),
+                                    "nickname", u.getNickname(),
+                                    "email", u.getEmail(),
+                                    "role", roleId // ТЕПЕРЬ ОТПРАВЛЯЕМ ЧИСЛО (например, 3)
+                            )
+                    );
+                })
                 .orElse(
                         ResponseEntity.status(401)
                                 .body(Map.of("error", "Неверный логин или пароль"))

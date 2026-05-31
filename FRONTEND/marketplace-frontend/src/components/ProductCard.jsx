@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import noImage from '../assets/qqqq.jpg'; // Импортируем локальную картинку-заглушку
 
 
@@ -9,6 +10,7 @@ const ProductCard = ({ product }) => {
     : noImage;
 
   return (
+    <Link to={`/products/${product.id}`} className="block h-full">
     <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer flex flex-col h-full border border-gray-100">
       <div className="relative h-48 overflow-hidden">
         <img 
@@ -42,6 +44,7 @@ const ProductCard = ({ product }) => {
         </div>
       </div>
     </div>
+    </Link>
   );
 };
 
